@@ -1,0 +1,4896 @@
+{
+  "result": 11,
+  "source": "\ndef minimum_cost_for_tickets(days: list[int], costs: list[int]) -> int:\n    travel_days = set(days)\n    last_day = days[-1]\n    dp = [0] * (last_day + 1)\n\n    for day in range(1, last_day + 1):\n        if day not in travel_days:\n            dp[day] = dp[day - 1]\n        else:\n            dp[day] = min(\n                dp[day - 1] + costs[0],\n                dp[max(0, day - 7)] + costs[1],\n                dp[max(0, day - 30)] + costs[2]\n            )\n    return dp[last_day]\n",
+  "trace": [
+    {
+      "step": 1,
+      "event": "line",
+      "function": "<module>",
+      "line": 2,
+      "code": "def minimum_cost_for_tickets(days: list[int], costs: list[int]) -> int:",
+      "locals": {
+        "__builtins__": "<module 'builtins' (built-in)>"
+      }
+    },
+    {
+      "step": 2,
+      "event": "return",
+      "function": "<module>",
+      "line": 2,
+      "code": "def minimum_cost_for_tickets(days: list[int], costs: list[int]) -> int:",
+      "return": null,
+      "locals": {
+        "__builtins__": "<module 'builtins' (built-in)>",
+        "minimum_cost_for_tickets": "<function minimum_cost_for_tickets at 0x101978900>"
+      }
+    },
+    {
+      "step": 3,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 3,
+      "code": "    travel_days = set(days)",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 4,
+      "code": "    last_day = days[-1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 5,
+      "code": "    dp = [0] * (last_day + 1)",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20
+      }
+    },
+    {
+      "step": 6,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 1
+      }
+    },
+    {
+      "step": 8,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 1
+      }
+    },
+    {
+      "step": 9,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 12,
+      "code": "                dp[day - 1] + costs[0],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 1
+      }
+    },
+    {
+      "step": 10,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 13,
+      "code": "                dp[max(0, day - 7)] + costs[1],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 1
+      }
+    },
+    {
+      "step": 11,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 14,
+      "code": "                dp[max(0, day - 30)] + costs[2]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 1
+      }
+    },
+    {
+      "step": 12,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 1
+      }
+    },
+    {
+      "step": 13,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 1
+      }
+    },
+    {
+      "step": 14,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 2
+      }
+    },
+    {
+      "step": 15,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 2
+      }
+    },
+    {
+      "step": 16,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 2
+      }
+    },
+    {
+      "step": 17,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 3
+      }
+    },
+    {
+      "step": 18,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 3
+      }
+    },
+    {
+      "step": 19,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 3
+      }
+    },
+    {
+      "step": 20,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 4
+      }
+    },
+    {
+      "step": 21,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 4
+      }
+    },
+    {
+      "step": 22,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 12,
+      "code": "                dp[day - 1] + costs[0],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 4
+      }
+    },
+    {
+      "step": 23,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 13,
+      "code": "                dp[max(0, day - 7)] + costs[1],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 4
+      }
+    },
+    {
+      "step": 24,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 14,
+      "code": "                dp[max(0, day - 30)] + costs[2]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 4
+      }
+    },
+    {
+      "step": 25,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 4
+      }
+    },
+    {
+      "step": 26,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 4
+      }
+    },
+    {
+      "step": 27,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 5
+      }
+    },
+    {
+      "step": 28,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 5
+      }
+    },
+    {
+      "step": 29,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 5
+      }
+    },
+    {
+      "step": 30,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 6
+      }
+    },
+    {
+      "step": 31,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 6
+      }
+    },
+    {
+      "step": 32,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 12,
+      "code": "                dp[day - 1] + costs[0],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 6
+      }
+    },
+    {
+      "step": 33,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 13,
+      "code": "                dp[max(0, day - 7)] + costs[1],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 6
+      }
+    },
+    {
+      "step": 34,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 14,
+      "code": "                dp[max(0, day - 30)] + costs[2]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 6
+      }
+    },
+    {
+      "step": 35,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 6
+      }
+    },
+    {
+      "step": 36,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 6
+      }
+    },
+    {
+      "step": 37,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 7
+      }
+    },
+    {
+      "step": 38,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 7
+      }
+    },
+    {
+      "step": 39,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 12,
+      "code": "                dp[day - 1] + costs[0],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 7
+      }
+    },
+    {
+      "step": 40,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 13,
+      "code": "                dp[max(0, day - 7)] + costs[1],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 7
+      }
+    },
+    {
+      "step": 41,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 14,
+      "code": "                dp[max(0, day - 30)] + costs[2]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 7
+      }
+    },
+    {
+      "step": 42,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 7
+      }
+    },
+    {
+      "step": 43,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 7
+      }
+    },
+    {
+      "step": 44,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 8
+      }
+    },
+    {
+      "step": 45,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 8
+      }
+    },
+    {
+      "step": 46,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 12,
+      "code": "                dp[day - 1] + costs[0],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 8
+      }
+    },
+    {
+      "step": 47,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 13,
+      "code": "                dp[max(0, day - 7)] + costs[1],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 8
+      }
+    },
+    {
+      "step": 48,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 14,
+      "code": "                dp[max(0, day - 30)] + costs[2]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 8
+      }
+    },
+    {
+      "step": 49,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 8
+      }
+    },
+    {
+      "step": 50,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 8
+      }
+    },
+    {
+      "step": 51,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 9
+      }
+    },
+    {
+      "step": 52,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 9
+      }
+    },
+    {
+      "step": 53,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 9
+      }
+    },
+    {
+      "step": 54,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 10
+      }
+    },
+    {
+      "step": 55,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 10
+      }
+    },
+    {
+      "step": 56,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 10
+      }
+    },
+    {
+      "step": 57,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 11
+      }
+    },
+    {
+      "step": 58,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 11
+      }
+    },
+    {
+      "step": 59,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 11
+      }
+    },
+    {
+      "step": 60,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 12
+      }
+    },
+    {
+      "step": 61,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 12
+      }
+    },
+    {
+      "step": 62,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 12
+      }
+    },
+    {
+      "step": 63,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 13
+      }
+    },
+    {
+      "step": 64,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 13
+      }
+    },
+    {
+      "step": 65,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 13
+      }
+    },
+    {
+      "step": 66,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 14
+      }
+    },
+    {
+      "step": 67,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 14
+      }
+    },
+    {
+      "step": 68,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 14
+      }
+    },
+    {
+      "step": 69,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 15
+      }
+    },
+    {
+      "step": 70,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 15
+      }
+    },
+    {
+      "step": 71,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 15
+      }
+    },
+    {
+      "step": 72,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 16
+      }
+    },
+    {
+      "step": 73,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 16
+      }
+    },
+    {
+      "step": 74,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 16
+      }
+    },
+    {
+      "step": 75,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 17
+      }
+    },
+    {
+      "step": 76,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        "day": 17
+      }
+    },
+    {
+      "step": 77,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0
+        ],
+        "day": 17
+      }
+    },
+    {
+      "step": 78,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0
+        ],
+        "day": 18
+      }
+    },
+    {
+      "step": 79,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0,
+          0
+        ],
+        "day": 18
+      }
+    },
+    {
+      "step": 80,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0
+        ],
+        "day": 18
+      }
+    },
+    {
+      "step": 81,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0
+        ],
+        "day": 19
+      }
+    },
+    {
+      "step": 82,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 9,
+      "code": "            dp[day] = dp[day - 1]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0,
+          0
+        ],
+        "day": 19
+      }
+    },
+    {
+      "step": 83,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0
+        ],
+        "day": 19
+      }
+    },
+    {
+      "step": 84,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 8,
+      "code": "        if day not in travel_days:",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0
+        ],
+        "day": 20
+      }
+    },
+    {
+      "step": 85,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0
+        ],
+        "day": 20
+      }
+    },
+    {
+      "step": 86,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 12,
+      "code": "                dp[day - 1] + costs[0],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0
+        ],
+        "day": 20
+      }
+    },
+    {
+      "step": 87,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 13,
+      "code": "                dp[max(0, day - 7)] + costs[1],",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0
+        ],
+        "day": 20
+      }
+    },
+    {
+      "step": 88,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 14,
+      "code": "                dp[max(0, day - 30)] + costs[2]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0
+        ],
+        "day": 20
+      }
+    },
+    {
+      "step": 89,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 11,
+      "code": "            dp[day] = min(",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          0
+        ],
+        "day": 20
+      }
+    },
+    {
+      "step": 90,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 7,
+      "code": "    for day in range(1, last_day + 1):",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          11
+        ],
+        "day": 20
+      }
+    },
+    {
+      "step": 91,
+      "event": "line",
+      "function": "minimum_cost_for_tickets",
+      "line": 16,
+      "code": "    return dp[last_day]",
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          11
+        ],
+        "day": 20
+      }
+    },
+    {
+      "step": 92,
+      "event": "return",
+      "function": "minimum_cost_for_tickets",
+      "line": 16,
+      "code": "    return dp[last_day]",
+      "return": 11,
+      "locals": {
+        "days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "costs": [
+          2,
+          7,
+          15
+        ],
+        "travel_days": [
+          1,
+          4,
+          6,
+          7,
+          8,
+          20
+        ],
+        "last_day": 20,
+        "dp": [
+          0,
+          2,
+          2,
+          2,
+          4,
+          4,
+          6,
+          7,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          11
+        ],
+        "day": 20
+      }
+    }
+  ]
+}

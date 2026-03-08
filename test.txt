@@ -1,0 +1,182 @@
+Module(
+  body=[
+    ClassDef(
+      name='Solution',
+      body=[
+        FunctionDef(
+          name='search',
+          args=arguments(
+            args=[
+              arg(arg='self'),
+              arg(
+                arg='arr',
+                annotation=Subscript(
+                  value=Name(id='List', ctx=Load()),
+                  slice=Name(id='int', ctx=Load()),
+                  ctx=Load())),
+              arg(
+                arg='target',
+                annotation=Name(id='int', ctx=Load()))]),
+          body=[
+            Assign(
+              targets=[
+                Name(id='l', ctx=Store())],
+              value=Constant(value=0)),
+            Assign(
+              targets=[
+                Name(id='r', ctx=Store())],
+              value=BinOp(
+                left=Call(
+                  func=Name(id='len', ctx=Load()),
+                  args=[
+                    Name(id='arr', ctx=Load())]),
+                op=Sub(),
+                right=Constant(value=1))),
+            While(
+              test=Compare(
+                left=Name(id='l', ctx=Load()),
+                ops=[
+                  LtE()],
+                comparators=[
+                  Name(id='r', ctx=Load())]),
+              body=[
+                Assign(
+                  targets=[
+                    Name(id='mid', ctx=Store())],
+                  value=BinOp(
+                    left=BinOp(
+                      left=Name(id='l', ctx=Load()),
+                      op=Add(),
+                      right=Name(id='r', ctx=Load())),
+                    op=FloorDiv(),
+                    right=Constant(value=2))),
+                If(
+                  test=Compare(
+                    left=Subscript(
+                      value=Name(id='arr', ctx=Load()),
+                      slice=Name(id='mid', ctx=Load()),
+                      ctx=Load()),
+                    ops=[
+                      Eq()],
+                    comparators=[
+                      Name(id='target', ctx=Load())]),
+                  body=[
+                    Return(
+                      value=Constant(value=True))]),
+                If(
+                  test=BoolOp(
+                    op=And(),
+                    values=[
+                      Compare(
+                        left=Name(id='l', ctx=Load()),
+                        ops=[
+                          Lt()],
+                        comparators=[
+                          Name(id='r', ctx=Load())]),
+                      Compare(
+                        left=Subscript(
+                          value=Name(id='arr', ctx=Load()),
+                          slice=Name(id='l', ctx=Load()),
+                          ctx=Load()),
+                        ops=[
+                          Eq(),
+                          Eq()],
+                        comparators=[
+                          Subscript(
+                            value=Name(id='arr', ctx=Load()),
+                            slice=Name(id='mid', ctx=Load()),
+                            ctx=Load()),
+                          Subscript(
+                            value=Name(id='arr', ctx=Load()),
+                            slice=Name(id='r', ctx=Load()),
+                            ctx=Load())])]),
+                  body=[
+                    AugAssign(
+                      target=Name(id='l', ctx=Store()),
+                      op=Add(),
+                      value=Constant(value=1)),
+                    AugAssign(
+                      target=Name(id='r', ctx=Store()),
+                      op=Sub(),
+                      value=Constant(value=1)),
+                    Continue()]),
+                If(
+                  test=Compare(
+                    left=Subscript(
+                      value=Name(id='arr', ctx=Load()),
+                      slice=Name(id='l', ctx=Load()),
+                      ctx=Load()),
+                    ops=[
+                      LtE()],
+                    comparators=[
+                      Subscript(
+                        value=Name(id='arr', ctx=Load()),
+                        slice=Name(id='mid', ctx=Load()),
+                        ctx=Load())]),
+                  body=[
+                    If(
+                      test=Compare(
+                        left=Subscript(
+                          value=Name(id='arr', ctx=Load()),
+                          slice=Name(id='l', ctx=Load()),
+                          ctx=Load()),
+                        ops=[
+                          LtE(),
+                          Lt()],
+                        comparators=[
+                          Name(id='target', ctx=Load()),
+                          Subscript(
+                            value=Name(id='arr', ctx=Load()),
+                            slice=Name(id='mid', ctx=Load()),
+                            ctx=Load())]),
+                      body=[
+                        Assign(
+                          targets=[
+                            Name(id='r', ctx=Store())],
+                          value=BinOp(
+                            left=Name(id='mid', ctx=Load()),
+                            op=Sub(),
+                            right=Constant(value=1)))],
+                      orelse=[
+                        Assign(
+                          targets=[
+                            Name(id='l', ctx=Store())],
+                          value=BinOp(
+                            left=Name(id='mid', ctx=Load()),
+                            op=Add(),
+                            right=Constant(value=1)))])],
+                  orelse=[
+                    If(
+                      test=Compare(
+                        left=Subscript(
+                          value=Name(id='arr', ctx=Load()),
+                          slice=Name(id='mid', ctx=Load()),
+                          ctx=Load()),
+                        ops=[
+                          LtE(),
+                          LtE()],
+                        comparators=[
+                          Name(id='target', ctx=Load()),
+                          Subscript(
+                            value=Name(id='arr', ctx=Load()),
+                            slice=Name(id='r', ctx=Load()),
+                            ctx=Load())]),
+                      body=[
+                        Assign(
+                          targets=[
+                            Name(id='l', ctx=Store())],
+                          value=BinOp(
+                            left=Name(id='mid', ctx=Load()),
+                            op=Add(),
+                            right=Constant(value=1)))],
+                      orelse=[
+                        Assign(
+                          targets=[
+                            Name(id='r', ctx=Store())],
+                          value=BinOp(
+                            left=Name(id='mid', ctx=Load()),
+                            op=Sub(),
+                            right=Constant(value=1)))])])]),
+            Return(
+              value=Constant(value=False))],
+          returns=Name(id='int', ctx=Load()))])])

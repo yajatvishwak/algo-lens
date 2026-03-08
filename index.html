@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trace Viewer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-slate-100">
+  <main class="mx-auto grid max-w-7xl gap-4 p-5">
+    <header class="rounded-xl border border-slate-700 bg-slate-900 p-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="text-lg font-semibold">Execution Trace Viewer</h1>
+        <div class="flex flex-wrap gap-2">
+          <button id="load-default-btn" type="button"
+            class="rounded-lg border border-indigo-500 bg-indigo-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-indigo-500">
+            Load test.json
+          </button>
+          <label
+            class="relative cursor-pointer overflow-hidden rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-medium text-slate-100 transition hover:bg-slate-700">
+            <span>Load file</span>
+            <input id="trace-file-input" type="file" accept=".json,.txt"
+              class="absolute inset-0 cursor-pointer opacity-0" />
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <section
+      class="sticky top-2 z-30 flex flex-wrap items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/95 p-4 backdrop-blur">
+      <button id="prev-btn" type="button"
+        class="rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-medium transition hover:bg-slate-700">Prev</button>
+      <button id="play-btn" type="button"
+        class="rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-medium transition hover:bg-slate-700">Play</button>
+      <button id="next-btn" type="button"
+        class="rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-medium transition hover:bg-slate-700">Next</button>
+      <button id="value-overlay-btn" type="button"
+        class="rounded-lg border border-amber-500/50 bg-amber-500/10 px-3 py-2 text-sm font-medium text-amber-200 transition hover:bg-amber-500/20">
+        Hold: Apply highlights
+      </button>
+
+      <label class="ml-2 text-sm text-slate-300" for="speed-select">Speed</label>
+      <select id="speed-select" class="rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm">
+        <option value="0.25">0.25x</option>
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+
+      <label class="ml-2 flex min-w-80 flex-1 items-center gap-2" for="step-slider">
+        <span id="step-label" class="text-sm text-slate-300">Step 0 / 0</span>
+        <input id="step-slider" type="range" min="0" max="0" value="0" class="w-full accent-indigo-500" />
+      </label>
+    </section>
+
+    <section class="rounded-xl border border-slate-700 bg-slate-900 p-4">
+      <p id="status-text" class="text-sm text-slate-300">Load a trace to begin.</p>
+    </section>
+
+    <section class="grid gap-4 lg:grid-cols-2">
+      <article class="rounded-xl border border-slate-700 bg-slate-900 p-4 lg:col-span-2">
+        <h2 class="mb-3 text-base font-semibold">Array + Pointers</h2>
+        <div id="array-stage"
+          class="relative min-h-36 overflow-x-auto rounded-xl border border-slate-700 bg-slate-950 p-2 pt-12">
+          <div id="pointer-layer" class="pointer-layer absolute left-2 top-2 h-8"></div>
+          <div id="array-cells" class="array-cells flex min-h-20 gap-2"></div>
+        </div>
+      </article>
+
+      <article class="rounded-xl border border-slate-700 bg-slate-900 p-4">
+        <h2 class="mb-3 text-base font-semibold">Current Line</h2>
+        <div class="mb-3 grid gap-1 text-sm text-slate-300">
+          <div><strong>Function:</strong> <span id="meta-function">-</span></div>
+          <div><strong>Event:</strong> <span id="meta-event">-</span></div>
+          <div><strong>Line:</strong> <span id="meta-line">-</span></div>
+        </div>
+        <div id="code-preview"
+          class="max-h-[420px] overflow-auto rounded-lg border border-slate-700 bg-slate-950 p-2 font-mono text-xs">
+        </div>
+      </article>
+
+      <article class="rounded-xl border border-slate-700 bg-slate-900 p-4">
+        <h2 class="mb-3 text-base font-semibold">Variables</h2>
+        <div id="locals-table" class="locals-table"></div>
+      </article>
+
+      <article class="rounded-xl border border-slate-700 bg-slate-900 p-4 lg:col-span-2">
+        <h2 class="mb-3 text-base font-semibold">Return / Result</h2>
+        <pre id="return-value"
+          class="min-h-20 rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono text-sm">-</pre>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="./viewer.js"></script>
+</body>
+
+</html>
