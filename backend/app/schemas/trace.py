@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -20,9 +20,14 @@ class TraceStep(BaseModel):
 
 
 class TraceRequest(BaseModel):
+    language: Literal["python", "csharp"] = Field(
+        default="python",
+        description="Language runtime used to execute and trace the submitted source code.",
+        examples=["python", "csharp"],
+    )
     source_code: str = Field(
         min_length=1,
-        description="Python source code to execute.",
+        description="Source code to execute.",
         examples=["def add(a, b):\n    return a + b"],
     )
     call_expression: Optional[str] = Field(
@@ -34,6 +39,7 @@ class TraceRequest(BaseModel):
 
 class TraceSuccessResponse(BaseModel):
     success: bool = True
+    language: Literal["python", "csharp"]
     result: Optional[Any]
     source: str
     trace: list[TraceStep]

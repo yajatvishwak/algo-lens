@@ -26,6 +26,28 @@ describe('trace utilities', () => {
 		expect(normalized[0].locals.none_value).toBe(null);
 	});
 
+	it('normalizes C#-like scalar strings', () => {
+		const trace: TraceStep[] = [
+			{
+				step: 1,
+				event: 'line',
+				function: 'Demo',
+				line: 1,
+				code: 'flag = true;',
+				locals: {
+					flag: 'true',
+					none_value: 'null',
+					ratio: '2.5f'
+				}
+			}
+		];
+
+		const normalized = normalizeTrace(trace, 'csharp');
+		expect(normalized[0].locals.flag).toBe(true);
+		expect(normalized[0].locals.none_value).toBe(null);
+		expect(normalized[0].locals.ratio).toBe(2.5);
+	});
+
 	it('derives effective locals from next line event', () => {
 		const trace: TraceStep[] = [
 			{

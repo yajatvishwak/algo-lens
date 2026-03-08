@@ -6,6 +6,8 @@ export type JsonValue =
 	| JsonValue[]
 	| { [key: string]: JsonValue };
 
+export type TraceLanguage = 'python' | 'csharp';
+
 export interface TraceStep {
 	step: number;
 	event: string;
@@ -18,6 +20,7 @@ export interface TraceStep {
 
 export interface TracePayload {
 	success: true;
+	language?: TraceLanguage;
 	result: JsonValue;
 	source: string;
 	trace: TraceStep[];
@@ -33,6 +36,7 @@ export interface TraceErrorPayload {
 }
 
 export interface TraceRequest {
+	language?: TraceLanguage;
 	source_code: string;
 	call_expression?: string | null;
 }

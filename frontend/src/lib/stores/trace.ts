@@ -1,6 +1,6 @@
 import { derived, get, writable } from 'svelte/store';
 
-import type { JsonValue, TraceStep } from '$lib/types/trace';
+import type { JsonValue, TraceLanguage, TraceStep } from '$lib/types/trace';
 import {
 	buildSourceLines,
 	focusOnMainLogic,
@@ -96,10 +96,16 @@ export function createTraceStore() {
 		}, interval);
 	}
 
-	function loadTrace(payload: { result: JsonValue; source: string; trace: TraceStep[] }) {
+	function loadTrace(payload: {
+		result: JsonValue;
+		source: string;
+		trace: TraceStep[];
+		language?: TraceLanguage;
+	}) {
 		stopPlayback();
-		const normalized = normalizeTrace(payload.trace);
-		const focusedTrace = focusOnMainLogic(normalized);
+		const language = payload.language ?? 'python';
+		const normalized = normalizeTrace(payload.trace, language);
+		const focusedTrace = focusOnMainLogic(normalized, language);
 		const sourceLines = buildSourceLines(payload.source, normalized);
 		const sourceLineOffset = inferSourceLineOffset(sourceLines, normalized);
 		state.set({

@@ -1,4 +1,4 @@
-import type { JsonValue, TraceStep } from '$lib/types/trace';
+import type { JsonValue, TraceLanguage, TraceStep } from '$lib/types/trace';
 
 export interface ArrayPointer {
 	name: string;
@@ -11,7 +11,7 @@ export interface ArrayViewModel {
 	pointers: ArrayPointer[];
 }
 
-export function parseLocalValue(value: JsonValue): JsonValue {
+export function parseLocalValue(value: JsonValue, language: TraceLanguage = 'python'): JsonValue {
 	if (typeof value !== 'string') {
 		return value;
 	}
@@ -19,9 +19,13 @@ export function parseLocalValue(value: JsonValue): JsonValue {
 	const trimmed = value.trim();
 	if (/^-?\d+$/.test(trimmed)) return Number(trimmed);
 	if (/^-?\d+\.\d+$/.test(trimmed)) return Number(trimmed);
-	if (trimmed === 'True') return true;
-	if (trimmed === 'False') return false;
-	if (trimmed === 'None') return null;
+	if (trimmed === 'True' || trimmed === 'true') return true;
+	if (trimmed === 'False' || trimmed === 'false') return false;
+	if (trimmed === 'None' || trimmed === 'null') return null;
+	if (language === 'csharp' && (trimmed.endsWith('f') || trimmed.endsWith('d'))) {
+		const numeric = trimmed.slice(0, -1);
+		if (/^-?\d+(\.\d+)?$/.test(numeric)) return Number(numeric);
+	}
 
 	if (
 		(trimmed.startsWith('[') && trimmed.endsWith(']')) ||
@@ -38,12 +42,15 @@ export function parseLocalValue(value: JsonValue): JsonValue {
 	return value;
 }
 
-export function normalizeTrace(rawTrace: TraceStep[]): TraceStep[] {
+export function normalizeTrace(
+	rawTrace: TraceStep[],
+	language: TraceLanguage = 'python'
+): TraceStep[] {
 	return rawTrace.map((step) => {
 		const locals = step.locals || {};
 		const normalizedLocals: Record<string, JsonValue> = {};
 		for (const [name, value] of Object.entries(locals)) {
-			normalizedLocals[name] = parseLocalValue(value as JsonValue);
+			normalizedLocals[name] = parseLocalValue(value as JsonValue, language);
 		}
 		return { ...step, locals: normalizedLocals };
 	});
@@ -69,11 +76,18 @@ function detectMainFunction(trace: TraceStep[]): string | null {
 	return bestFn;
 }
 
-function isLogicLine(code: string): boolean {
-	return /^(while|for|if|elif|return|try|match)\b/.test((code || '').trim());
+function isLogicLine(code: string, language: TraceLanguage): boolean {
+	const line = (code || '').trim();
+	if (language === 'csharp') {
+		return /^(while|for|foreach|if|else if|switch|return|try)\b/.test(line);
+	}
+	return /^(while|for|if|elif|return|try|match)\b/.test(line);
 }
 
-export function focusOnMainLogic(trace: TraceStep[]): TraceStep[] {
+export function focusOnMainLogic(
+	trace: TraceStep[],
+	language: TraceLanguage = 'python'
+): TraceStep[] {
 	if (!trace.length) return trace;
 	const mainFunction = detectMainFunction(trace);
 	if (!mainFunction) return trace;
@@ -82,7 +96,7 @@ export function focusOnMainLogic(trace: TraceStep[]): TraceStep[] {
 	if (!mainTrace.length) return trace;
 
 	const firstLogicIndex = mainTrace.findIndex(
-		(step) => step.event === 'line' && isLogicLine(step.code)
+		(step) => step.event === 'line' && isLogicLine(step.code, language)
 	);
 	if (firstLogicIndex <= 0) return mainTrace;
 	return mainTrace.slice(firstLogicIndex);

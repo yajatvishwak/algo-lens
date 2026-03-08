@@ -29,6 +29,7 @@ Run each app in a separate terminal:
 
 ```bash
 cd backend && uv run server.py
+cd dotnet-tracer && dotnet run
 cd frontend && npm run dev
 ```
 

@@ -12,7 +12,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="Algo Lens Trace API",
         version="0.1.0",
-        description="Run Python code and return execution trace steps.",
+        description="Run source code and return execution trace steps.",
     )
 
     app.add_middleware(

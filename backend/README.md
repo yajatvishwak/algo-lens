@@ -1,6 +1,6 @@
 # Backend (FastAPI)
 
-FastAPI service for running Python source code and returning execution traces.
+FastAPI gateway for running Python source directly and delegating C# tracing to the .NET tracer service.
 
 ## Run locally
 
@@ -15,14 +15,17 @@ FastAPI service for running Python source code and returning execution traces.
 Copy `env.example` to `.env` and adjust values as needed.
 
 - `CORS_ORIGINS`: JSON array of frontend origins.
+- `CSHARP_TRACER_BASE_URL`: Base URL for the .NET tracer service.
+- `CSHARP_TRACER_TIMEOUT_SECONDS`: Request timeout when calling the .NET tracer service.
 
 ## API
 
 - `POST /api/v1/trace`
   - Request:
-    - `source_code`: Python code
+    - `language` (optional): `python` (default) or `csharp`
+    - `source_code`: Python or C# code
     - `call_expression` (optional): evaluated after source executes
   - Success response:
-    - `success`, `result`, `source`, `trace`
+    - `success`, `language`, `result`, `source`, `trace`
   - Error response (`400`):
     - `success: false`, `error: { type, message, detail }`
