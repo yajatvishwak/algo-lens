@@ -104,27 +104,24 @@ class ExecutionTracer:
 
 
 code = """
-def minimum_cost_for_tickets(days: list[int], costs: list[int]) -> int:
-    travel_days = set(days)
-    last_day = days[-1]
-    dp = [0] * (last_day + 1)
+from bisect import bisect_left, bisect_right
+from typing import List
 
-    for day in range(1, last_day + 1):
-        if day not in travel_days:
-            dp[day] = dp[day - 1]
-        else:
-            dp[day] = min(
-                dp[day - 1] + costs[0],
-                dp[max(0, day - 7)] + costs[1],
-                dp[max(0, day - 30)] + costs[2]
-            )
-    return dp[last_day]
+class Solution:
+    def countFairPairs(self, nums: List[int], lower: int, upper: int) -> int:
+        nums.sort()
+        cnt = 0
+        for i, x in enumerate(nums):
+            l = bisect_left(nums, lower - x, lo=i+1)
+            r = bisect_right(nums, upper - x, lo=i+1)
+            cnt += (r - l)
+        return cnt
 """
 
 tracer = ExecutionTracer()
 result, steps = tracer.run(
     code,
-    "minimum_cost_for_tickets([1,4,6,7,8,20],[2,7,15])",
+    "Solution().countFairPairs([0,1,7,4,4,5], 3, 6)",
 )
 
 payload = {

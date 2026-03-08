@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.egg-info/
+
+# Build output
+frontend/.svelte-kit/
+frontend/build/
+dist/
+*.pyc
+
+# Environment
+.env
+.env.*
+!*.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Misc
+*.log
